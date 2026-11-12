@@ -195,7 +195,7 @@ install_aur_pkg() {
   fi
   as_user_run 'mkdir -p "$HOME/.cache/cachyos-setup"'
   local builddir
-  builddir="$(runuser -u "$TARGET_USER" -- bash -c 'mktemp -d "$HOME/.cache/cachyos-setup/'"$pkg"'.XXXXXX')"
+  builddir="$(runuser -u "$TARGET_USER" -- mktemp -d "$TARGET_HOME/.cache/cachyos-setup/$pkg.XXXXXX")"
   runuser -u "$TARGET_USER" -- bash -c "cd '$builddir' && git clone https://aur.archlinux.org/$pkg.git . && makepkg -s --noconfirm"
   local pkgfile
   pkgfile="$(ls "$builddir"/*.pkg.tar.zst 2>/dev/null | head -1)"
