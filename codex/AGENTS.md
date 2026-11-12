@@ -1,4 +1,5 @@
-- Follow DRY principle when coding
+- When coding, follow ETC (Easier To Change) principle from the book "The Pragmatic Programmer"
+- Ask for explicit approval before potentially destructive commands, including deleting user files, discarding uncommitted work, rewriting Git history, dropping databases, or destroying infrastructure. Present the exact command and its impact before executing it.
 - I prefer you present any summary using table if possible
   - For example on presenting plan, explore result, or discovery
 - If writing git commit message, use semantic git commit. And use nested "-" list for the commit description
