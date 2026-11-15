@@ -221,6 +221,16 @@ setup_symlinks() {
   done
   as_user_run 'mkdir -p "$HOME/.config/wezterm"'
   as_user_run "ln -sfn \"$REPO_DIR/wezterm/wezterm.lua\" \"$TARGET_HOME/.config/wezterm/wezterm.lua\""
+  # Codex config only; auth/sessions/cache stay local and untracked.
+  as_user_run 'mkdir -p "$HOME/.codex"'
+  for f in config.toml AGENTS.md; do
+    local codex_target="$TARGET_HOME/.codex/$f"
+    if [[ -e "$codex_target" && ! -L "$codex_target" ]]; then
+      log "Backing up existing $codex_target"
+      as_user_run "mv --backup=numbered -- \"$codex_target\" \"$codex_target.bak\""
+    fi
+    as_user_run "ln -sfnT \"$REPO_DIR/codex/$f\" \"$codex_target\""
+  done
   # pi agent config only; auth/sessions/cache stay local and untracked
   as_user_run 'mkdir -p "$HOME/.pi/agent"'
   for f in settings.json models.json AGENTS.md; do
@@ -287,6 +297,7 @@ summary() {
   echo "  docker: $(systemctl is-active docker.service 2>/dev/null || echo missing) / buildx: $(docker buildx version 2>/dev/null || echo missing)"
   echo "  symlinks:"
   ls -la "$TARGET_HOME/.tmux.conf" "$TARGET_HOME/.config/yazi" "$TARGET_HOME/.config/opencode" "$TARGET_HOME/.config/lazygit" "$TARGET_HOME/.config/wezterm/wezterm.lua" "$TARGET_HOME/.pi/agent/settings.json" "$TARGET_HOME/.pi/agent/extensions" 2>/dev/null || true
+  ls -la "$TARGET_HOME/.codex/config.toml" "$TARGET_HOME/.codex/AGENTS.md" 2>/dev/null || true
   echo "  shell: $(getent passwd "$TARGET_USER" | cut -d: -f7)"
   if [[ "$SKIP_KANATA" -eq 0 ]]; then
     echo "  kanata: $(systemctl is-active kanata 2>/dev/null || echo missing)"
