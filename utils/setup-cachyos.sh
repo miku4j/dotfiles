@@ -19,7 +19,7 @@ DOTFILES_URL="${DOTFILES_URL:-https://github.com/miku4j/dotfiles}"
 NVIM_URL="${NVIM_URL:-https://github.com/miku4j/nvim}"
 GIT_NAME="${GIT_NAME:-miku4j}"
 GIT_EMAIL="${GIT_EMAIL:-ahmaddwi700@gmail.com}"
-PACKAGES=(neovim tree-sitter-cli xsel wl-clipboard zip unzip dos2unix ripgrep github-cli fzf zoxide lazygit yazi tmux bat fuse3 base-devel git rate-mirrors wezterm ttf-jetbrains-mono-nerd docker docker-buildx docker-compose lazydocker chromium nodejs npm)
+PACKAGES=(python plasma5support libksysguard kpackage neovim tree-sitter-cli xsel wl-clipboard zip unzip dos2unix ripgrep github-cli fzf zoxide lazygit yazi tmux bat fuse3 base-devel git rate-mirrors wezterm ttf-jetbrains-mono-nerd docker docker-buildx docker-compose lazydocker chromium nodejs npm)
 
 # === Flags ===
 UPDATE=0
@@ -171,6 +171,15 @@ clone_dotfiles() {
   fi
 }
 
+setup_panel_monitor() {
+  log "Installing Compact System Monitor for $TARGET_USER..."
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    log "[dry] install/upgrade $REPO_DIR/plasma/compact-system-monitor as $TARGET_USER"
+  else
+    runuser -u "$TARGET_USER" -- env HOME="$TARGET_HOME" bash "$REPO_DIR/utils/install-panel-monitor.sh"
+  fi
+}
+
 clone_nvim() {
   local nvim_dir="$TARGET_HOME/.config/nvim"
   if [[ -d "$nvim_dir/.git" ]]; then
@@ -289,6 +298,7 @@ setup_kanata() {
 summary() {
   echo
   log "Setup complete! Remaining manual steps:"
+  echo "  - Add Compact System Monitor via panel Edit Mode > Add Widgets (re-login after upgrades)"
   echo "  - gh auth login          (GitHub auth, interactive)"
   echo "  - opencode auth login    (opencode provider auth, if used)"
   echo
@@ -313,6 +323,7 @@ main() {
   setup_docker
   setup_git
   clone_dotfiles
+  setup_panel_monitor
   clone_nvim
   install_aur_pkg yay-bin yay
   install_aur_pkg google-chrome google-chrome-stable

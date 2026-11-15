@@ -1,0 +1,13 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Id": "com.exia.compactsystemmonitor",
+    "Name": "Compact System Monitor",
+    "Description": "Compact CPU, GPU, memory, and network monitor",
+    "Version": "1.1.0",
+    "Category": "System Information",
+    "License": "MIT",
+    "Authors": [{ "Name": "Exia" }]
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}
