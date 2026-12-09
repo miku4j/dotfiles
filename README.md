@@ -33,6 +33,7 @@ git clone https://github.com/miku4j/dotfiles ~/repo/dotfiles
 mkdir .config
 ln -s $(pwd)/repo/dotfiles/.tmux.conf $(pwd)/.tmux.conf
 ln -s ~/repo/dotfiles/yazi ~/.config/yazi
+ln -s ~/repo/dotfiles/alacritty ~/.config/alacritty
 ln -s ~/repo/dotfiles/opencode ~/.config/opencode
 mkdir -p ~/.codex
 ln -s ~/repo/dotfiles/codex/config.toml ~/.codex/config.toml
