@@ -19,7 +19,7 @@ DOTFILES_URL="${DOTFILES_URL:-https://github.com/miku4j/dotfiles}"
 NVIM_URL="${NVIM_URL:-https://github.com/miku4j/nvim}"
 GIT_NAME="${GIT_NAME:-miku4j}"
 GIT_EMAIL="${GIT_EMAIL:-ahmaddwi700@gmail.com}"
-PACKAGES=(python plasma5support libksysguard kpackage neovim tree-sitter-cli xsel wl-clipboard zip unzip dos2unix ripgrep github-cli fzf zoxide lazygit yazi tmux bat fuse3 base-devel git rate-mirrors wezterm ttf-jetbrains-mono-nerd docker docker-buildx docker-compose lazydocker chromium nodejs npm)
+PACKAGES=(python plasma5support libksysguard kpackage neovim tree-sitter-cli xsel wl-clipboard zip unzip dos2unix ripgrep github-cli fzf zoxide lazygit yazi tmux bat fuse3 base-devel git rate-mirrors ghostty ttf-jetbrains-mono-nerd docker docker-buildx docker-compose lazydocker chromium nodejs npm)
 
 # === Flags ===
 UPDATE=0
@@ -228,8 +228,13 @@ setup_symlinks() {
     fi
     as_user_run "ln -sfn \"$REPO_DIR/$link\" \"$target\""
   done
-  as_user_run 'mkdir -p "$HOME/.config/wezterm"'
-  as_user_run "ln -sfn \"$REPO_DIR/wezterm/wezterm.lua\" \"$TARGET_HOME/.config/wezterm/wezterm.lua\""
+  as_user_run 'mkdir -p "$HOME/.config/ghostty"'
+  local ghostty_target="$TARGET_HOME/.config/ghostty/config.ghostty"
+  if [[ -f "$ghostty_target" && ! -L "$ghostty_target" ]]; then
+    log "Backing up existing $ghostty_target"
+    as_user_run "mv --backup=numbered -- \"$ghostty_target\" \"$ghostty_target.bak\""
+  fi
+  as_user_run "ln -sfnT \"$REPO_DIR/ghostty/config.ghostty\" \"$ghostty_target\""
   # Codex config only; auth/sessions/cache stay local and untracked.
   as_user_run 'mkdir -p "$HOME/.codex"'
   for f in config.toml AGENTS.md; do
@@ -303,10 +308,10 @@ summary() {
   echo "  - opencode auth login    (opencode provider auth, if used)"
   echo
   log "Verification:"
-  as_user 'for c in nvim lazygit yazi tmux bat fzf zoxide gh rg yay nix wezterm wl-copy docker; do command -v "$c" >/dev/null 2>&1 && echo "  ok: $c"; done' || true
+  as_user 'for c in nvim lazygit yazi tmux bat fzf zoxide gh rg yay nix ghostty wl-copy docker; do command -v "$c" >/dev/null 2>&1 && echo "  ok: $c"; done' || true
   echo "  docker: $(systemctl is-active docker.service 2>/dev/null || echo missing) / buildx: $(docker buildx version 2>/dev/null || echo missing)"
   echo "  symlinks:"
-  ls -la "$TARGET_HOME/.tmux.conf" "$TARGET_HOME/.config/yazi" "$TARGET_HOME/.config/opencode" "$TARGET_HOME/.config/lazygit" "$TARGET_HOME/.config/wezterm/wezterm.lua" "$TARGET_HOME/.pi/agent/settings.json" "$TARGET_HOME/.pi/agent/extensions" 2>/dev/null || true
+  ls -la "$TARGET_HOME/.tmux.conf" "$TARGET_HOME/.config/yazi" "$TARGET_HOME/.config/opencode" "$TARGET_HOME/.config/lazygit" "$TARGET_HOME/.config/ghostty/config.ghostty" "$TARGET_HOME/.pi/agent/settings.json" "$TARGET_HOME/.pi/agent/extensions" 2>/dev/null || true
   ls -la "$TARGET_HOME/.codex/config.toml" "$TARGET_HOME/.codex/AGENTS.md" 2>/dev/null || true
   echo "  shell: $(getent passwd "$TARGET_USER" | cut -d: -f7)"
   if [[ "$SKIP_KANATA" -eq 0 ]]; then

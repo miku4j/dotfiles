@@ -62,6 +62,11 @@ gh auth login
 ### CachyOS (desktop, bash)
 Fresh installs are automated by `utils/setup-cachyos.sh` (idempotent, run as root). It installs Determinate Nix, system packages, `yay`, Google Chrome, dotfiles/nvim, bash config and kanata.
 
+The setup installs Ghostty and JetBrains Mono Nerd Font via `pacman` and links
+[`ghostty/config.ghostty`](ghostty/config.ghostty) to `~/.config/ghostty/config.ghostty`.
+The config's background image points to a local mount; adjust `background-image`
+if the wallpaper lives elsewhere.
+
 ```bash
 # from the web (before the repo exists)
 curl -fsSL https://raw.githubusercontent.com/miku4j/dotfiles/main/utils/setup-cachyos.sh | sudo bash -s -- --update
