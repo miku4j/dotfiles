@@ -2,7 +2,6 @@
 - When coding, follow ETC (Easier To Change) principle from the book "The Pragmatic Programmer"
 - I prefer you present any summary using table if possible
   - For example on presenting plan, explore result, or discovery
-- If writing git commit message, use semantic git commit. And use nested "-" list for the commit description
 - If I said "ro", that means you're only allowed to read only until I said "rw"
   - Ofc you're allowed to run commands too as long as it doesn't have any side effects
 

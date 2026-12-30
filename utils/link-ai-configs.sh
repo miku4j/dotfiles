@@ -32,3 +32,4 @@ for file in settings.json models.json AGENTS.md extensions; do
   link_config "pi/$file" "$HOME/.pi/agent/$file"
 done
 link_config skills/repo-orchestrator "$HOME/.agents/skills/repo-orchestrator"
+link_config skills/git-commit "$HOME/.agents/skills/git-commit"
