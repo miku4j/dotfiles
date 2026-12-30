@@ -220,7 +220,7 @@ install_aur_pkg() {
 setup_symlinks() {
   log "Setting up symlinks..."
   as_user_run "ln -sfn \"$REPO_DIR/.tmux.conf\" \"$TARGET_HOME/.tmux.conf\""
-  for link in yazi opencode lazygit; do
+  for link in yazi lazygit; do
     local target="$TARGET_HOME/.config/$link"
     if [[ -e "$target" && ! -L "$target" ]]; then
       warn "removing existing directory $target"
@@ -235,27 +235,7 @@ setup_symlinks() {
     as_user_run "mv --backup=numbered -- \"$ghostty_target\" \"$ghostty_target.bak\""
   fi
   as_user_run "ln -sfnT \"$REPO_DIR/ghostty/config.ghostty\" \"$ghostty_target\""
-  # Codex config only; auth/sessions/cache stay local and untracked.
-  as_user_run 'mkdir -p "$HOME/.codex"'
-  for f in config.toml AGENTS.md; do
-    local codex_target="$TARGET_HOME/.codex/$f"
-    if [[ -e "$codex_target" && ! -L "$codex_target" ]]; then
-      log "Backing up existing $codex_target"
-      as_user_run "mv --backup=numbered -- \"$codex_target\" \"$codex_target.bak\""
-    fi
-    as_user_run "ln -sfnT \"$REPO_DIR/codex/$f\" \"$codex_target\""
-  done
-  # pi agent config only; auth/sessions/cache stay local and untracked
-  as_user_run 'mkdir -p "$HOME/.pi/agent"'
-  for f in settings.json models.json AGENTS.md; do
-    as_user_run "ln -sfn \"$REPO_DIR/pi/$f\" \"$TARGET_HOME/.pi/agent/$f\""
-  done
-  local pi_ext="$TARGET_HOME/.pi/agent/extensions"
-  if [[ -e "$pi_ext" && ! -L "$pi_ext" ]]; then
-    warn "removing existing directory $pi_ext"
-    run rm -rf "$pi_ext"
-  fi
-  as_user_run "ln -sfn \"$REPO_DIR/pi/extensions\" \"$pi_ext\""
+  as_user_run "bash \"$REPO_DIR/utils/link-ai-configs.sh\""
   ok "symlinks created"
 }
 

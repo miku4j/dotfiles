@@ -1,0 +1,141 @@
+approval_policy = "on-request"
+approvals_reviewer = "auto_review"
+
+service_tier = "default"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "low"
+[tui]
+screen_reader_detection_done = true
+status_line = ["model-with-reasoning", "current-dir", "thread-name", "context-used", "weekly-limit", "fast-mode"]
+status_line_use_colors = true
+recap_2026_seen = true
+
+[tui.model_availability_nux]
+"gpt-6.1-sol" = 4
+
+[tui.default_hosts."/home/miku4j/repo/Scolarsia_Sekolah-_01"]
+"chatgpt:user-hoP2ftMajJ0E6XFaGWphJUmF" = "local"
+
+[projects."/home/miku4j/repo/dotfiles"]
+trust_level = "trusted"
+
+[projects."/home/miku4j/repo/scolarsia-memoloom/repo/research-memoloom-monorepo"]
+trust_level = "trusted"
+
+[projects."/home/miku4j/.config/nvim"]
+trust_level = "trusted"
+
+[projects."/home/miku4j/repo/scolarsia-memoloom"]
+trust_level = "trusted"
+
+[projects."/home/miku4j/repo/scolarsia-memoloom/research-memoloom-monorepo"]
+trust_level = "trusted"
+
+[projects."/home/miku4j/repo/Scolarsia_Sekolah-_01"]
+trust_level = "trusted"
+
+[projects."/home/miku4j/repo/scolarsia-memoloom/research-memoloom-aiEngine"]
+trust_level = "trusted"
+
+[projects."/home/miku4j/repo/scolarsia-memoloom/memoloom-dashboard"]
+trust_level = "trusted"
+
+[projects."/home/miku4j/repo/sialim-new"]
+trust_level = "trusted"
+
+[projects."/home/miku4j/repo/almuslim-sda/spp-almuslim"]
+trust_level = "trusted"
+
+[projects."/home/miku4j/repo/scolarsia-memoloom/mock-ai-engine"]
+trust_level = "trusted"
+
+[projects."/home/miku4j/repo/alf-say"]
+trust_level = "trusted"
+
+[projects."/home/miku4j/repo/almuslim-sda/erp-almuslim"]
+trust_level = "trusted"
+
+[mcp_servers.chrome-devtools]
+command = "npx"
+args = ["-y", "chrome-devtools-mcp@latest", "--executablePath=/usr/bin/google-chrome-stable", "--chromeArg=--ozone-platform=wayland"]
+env_vars = ["WAYLAND_DISPLAY", "XDG_RUNTIME_DIR"]
+
+[mcp_servers.node_repl]
+args = []
+command = "/usr/lib/chatgpt/resources/cua_node/bin/node_repl"
+env_vars = ["BROWSER_USE_ACCESS_EXECUTOR_ID", "BROWSER_USE_ACCESS_PIPE_PATH", "BROWSER_USE_ACCESS_VERIFYING_IDENTITY", "CODEX_APP_RUNTIME_CLI_PATH"]
+startup_timeout_sec = 120
+
+[mcp_servers.node_repl.env]
+NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
+NODE_REPL_NODE_MODULE_DIRS = "/usr/lib/chatgpt/resources/cua_node/lib/node_modules"
+NODE_REPL_NODE_PATH = "/usr/lib/chatgpt/resources/cua_node/bin/node"
+NODE_REPL_TRUSTED_CODE_PATHS = "/home/miku4j/.codex:/usr/lib/chatgpt/resources/cua_node/lib/node_modules"
+CODEX_HOME = "/home/miku4j/.codex"
+BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab,mcpapps"
+BROWSER_USE_TINYSKY_ENABLED = "1"
+NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
+NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
+BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
+BROWSER_USE_CODEX_APP_VERSION = "26.1201.41126"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/home/miku4j/.codex/plugins/cache/openai-bundled/browser/26.1201.41126/scripts/browser-service.mjs"}'
+CODEX_CLI_PATH = "/usr/lib/chatgpt/resources/codex"
+NODE_REPL_LAZY_TRUSTED_WORKER = "0"
+
+[mcp_servers.computer_use]
+command = "openbot-mcp"
+enabled = false
+
+[marketplaces.openai-bundled]
+source_type = "local"
+source = "/home/miku4j/.codex/.tmp/bundled-marketplaces/openai-bundled"
+
+[marketplaces.openai-primary-runtime]
+source_type = "local"
+source = "/home/miku4j/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
+
+[plugins."browser@openai-bundled"]
+enabled = true
+
+[plugins."unified-computer-use@openai-bundled"]
+enabled = true
+
+[plugins."visualize@openai-bundled"]
+enabled = true
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."pdf@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = true
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+[notice]
+hide_rate_limit_model_nudge = true
+
+[desktop]
+dictationPlaybackDuckingEnabled = false
+
+[desktop.appearanceDarkChromeTheme]
+accent = "#3a83f7"
+accentSource = "chatgpt"
+contrast = 60
+ink = "#ffffff"
+opaqueWindows = false
+surface = "#181818"
+
+[desktop.appearanceDarkChromeTheme.fonts]
+code = '"JetBrainsMono Nerd Font"'
+
+[desktop.appearanceDarkChromeTheme.semanticColors]
+diffAdded = "#40c977"
+diffRemoved = "#fa423e"
+skill = "#ad7bf9"

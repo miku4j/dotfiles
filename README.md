@@ -34,16 +34,8 @@ mkdir .config
 ln -s $(pwd)/repo/dotfiles/.tmux.conf $(pwd)/.tmux.conf
 ln -s ~/repo/dotfiles/yazi ~/.config/yazi
 ln -s ~/repo/dotfiles/alacritty ~/.config/alacritty
-ln -s ~/repo/dotfiles/opencode ~/.config/opencode
-mkdir -p ~/.codex
-ln -s ~/repo/dotfiles/codex/config.toml ~/.codex/config.toml
-ln -s ~/repo/dotfiles/codex/AGENTS.md ~/.codex/AGENTS.md
+bash ~/repo/dotfiles/utils/link-ai-configs.sh
 mkdir -p ~/.config/wezterm && ln -s ~/repo/dotfiles/wezterm/wezterm.lua ~/.config/wezterm/wezterm.lua
-mkdir -p ~/.pi/agent
-ln -s ~/repo/dotfiles/pi/settings.json ~/.pi/agent/settings.json
-ln -s ~/repo/dotfiles/pi/models.json ~/.pi/agent/models.json
-ln -s ~/repo/dotfiles/pi/AGENTS.md ~/.pi/agent/AGENTS.md
-ln -s ~/repo/dotfiles/pi/extensions ~/.pi/agent/extensions
 echo "source ~/repo/dotfiles/.bashrc" >> ~/.bashrc
 
 # for nvim
@@ -58,6 +50,21 @@ sudo systemctl enable --now docker
 
 gh auth login
 ```
+
+### AI configs
+
+Codex, OpenCode, and Pi configs live under `ai/`. The custom `repo-orchestrator`
+skill lives in `ai/skills/repo-orchestrator`.
+
+For a fresh install or to repair links after pulling the new layout, run as your
+normal user:
+
+```sh
+bash ~/repo/dotfiles/utils/link-ai-configs.sh
+```
+
+The script replaces existing symlinks and backs up any regular files or
+directories at those destinations under `~/.ai-config-backup.*`.
 
 ### CachyOS (desktop, bash)
 Fresh installs are automated by `utils/setup-cachyos.sh` (idempotent, run as root). It installs Determinate Nix, system packages, `yay`, Google Chrome, dotfiles/nvim, bash config and kanata.

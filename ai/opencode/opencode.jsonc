@@ -2,9 +2,13 @@
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
     "/usr/lib/node_modules/opencode-codex-usage/opencode2-plugin",
+    "opencode-footer",
   ],
   "default_agent": "general",
   "instructions": ["AGENTS.md"],
+  "websearch": {
+    "provider": "exa"
+  },
   "permission": {
     "bash": {
       "git commit*": "ask",
@@ -12,15 +16,20 @@
     }
   },
   "mcp": {
-    "chrome-devtools": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "chrome-devtools-mcp@latest",
-        "--executablePath=/usr/sbin/chromium"
-      ],
-      "enabled": true
+    "servers": {
+      "chrome-devtools": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "chrome-devtools-mcp@latest",
+          "--executablePath=/usr/bin/google-chrome-stable"
+        ]
+      },
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      }
     }
   },
   "provider": {
