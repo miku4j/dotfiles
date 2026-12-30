@@ -234,7 +234,7 @@ setup_symlinks() {
     log "Backing up existing $ghostty_target"
     as_user_run "mv --backup=numbered -- \"$ghostty_target\" \"$ghostty_target.bak\""
   fi
-  as_user_run "ln -sfnT \"$REPO_DIR/ghostty/config.ghostty\" \"$ghostty_target\""
+  as_user_run "ln -sfnT \"$REPO_DIR/terminal/ghostty/config.ghostty\" \"$ghostty_target\""
   as_user_run "bash \"$REPO_DIR/utils/link-ai-configs.sh\""
   ok "symlinks created"
 }

@@ -33,9 +33,9 @@ git clone https://github.com/miku4j/dotfiles ~/repo/dotfiles
 mkdir .config
 ln -s $(pwd)/repo/dotfiles/.tmux.conf $(pwd)/.tmux.conf
 ln -s ~/repo/dotfiles/yazi ~/.config/yazi
-ln -s ~/repo/dotfiles/alacritty ~/.config/alacritty
+ln -s ~/repo/dotfiles/terminal/alacritty ~/.config/alacritty
 bash ~/repo/dotfiles/utils/link-ai-configs.sh
-mkdir -p ~/.config/wezterm && ln -s ~/repo/dotfiles/wezterm/wezterm.lua ~/.config/wezterm/wezterm.lua
+mkdir -p ~/.config/wezterm && ln -s ~/repo/dotfiles/terminal/wezterm/wezterm.lua ~/.config/wezterm/wezterm.lua
 echo "source ~/repo/dotfiles/.bashrc" >> ~/.bashrc
 
 # for nvim
@@ -70,7 +70,7 @@ directories at those destinations under `~/.ai-config-backup.*`.
 Fresh installs are automated by `utils/setup-cachyos.sh` (idempotent, run as root). It installs Determinate Nix, system packages, `yay`, Google Chrome, dotfiles/nvim, bash config and kanata.
 
 The setup installs Ghostty and JetBrains Mono Nerd Font via `pacman` and links
-[`ghostty/config.ghostty`](ghostty/config.ghostty) to `~/.config/ghostty/config.ghostty`.
+[`terminal/ghostty/config.ghostty`](terminal/ghostty/config.ghostty) to `~/.config/ghostty/config.ghostty`.
 The config's background image points to a local mount; adjust `background-image`
 if the wallpaper lives elsewhere.
 
