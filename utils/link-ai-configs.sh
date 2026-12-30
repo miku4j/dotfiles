@@ -33,3 +33,4 @@ for file in settings.json models.json AGENTS.md extensions; do
 done
 link_config skills/repo-orchestrator "$HOME/.agents/skills/repo-orchestrator"
 link_config skills/git-commit "$HOME/.agents/skills/git-commit"
+link_config skills/work-review-loop "$HOME/.agents/skills/work-review-loop"
